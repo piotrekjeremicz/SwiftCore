@@ -3,26 +3,18 @@
 //  Core
 //
 //  Created by Piotrek Jeremicz on 23.10.2025.
+//  Edited (Claude): 13/09/2026
 //
 
 import SwiftUI
 
-public struct CoreScene<Content, Factor>: Scene where Content: Scene, Factor: Module {
+public struct CoreScene<Content: Scene>: Scene {
     private let content: Content
-    private let container: Container
 
-    public init(assembledWith modules: Factor, @SceneBuilder _ content: @escaping () -> Content) {
+    public init(@SceneBuilder _ content: @escaping () -> Content) {
         self.content = content()
-
-        container = .init()
-
-        let coreAssembly = CoreAssembly()
-        coreAssembly.register(in: container)
-        modules.assemblies.assemble(container: container)
-        
-        Core.DependencyEnvironment.use(container)
     }
-    
+
     public var body: some Scene {
         content
     }
