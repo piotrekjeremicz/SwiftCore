@@ -21,7 +21,7 @@ struct DestinableViewModifier<Navigator, Destination>: ViewModifier where Naviga
 
     public func body(content: Content) -> some View {
         content
-            .fullScreenCover(
+            .fullScreenPresentation(
                 isPresented: $isFullScreenCoverPresented,
                 onDismiss: performDismiss,
                 content: {
@@ -67,6 +67,20 @@ struct DestinableViewModifier<Navigator, Destination>: ViewModifier where Naviga
     func performDismiss() {
         navigator.destination = nil
         onDismiss?()
+    }
+}
+
+private extension View {
+    func fullScreenPresentation<Cover: View>(
+        isPresented: Binding<Bool>,
+        onDismiss: @escaping () -> Void,
+        @ViewBuilder content: @escaping () -> Cover
+    ) -> some View {
+        #if os(macOS)
+        sheet(isPresented: isPresented, onDismiss: onDismiss, content: content)
+        #else
+        fullScreenCover(isPresented: isPresented, onDismiss: onDismiss, content: content)
+        #endif
     }
 }
 
