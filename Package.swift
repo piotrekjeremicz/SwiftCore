@@ -8,13 +8,13 @@ let package = Package(
     name: "Core",
     platforms: [
         .iOS(.v18),
-        .macOS(.v26)
+        .macOS(.v15)
     ],
     products: [
         .library(name: "Core", targets: ["Core"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "602.0.0")
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", "602.0.0"..<"605.0.0")
     ],
     targets: [
         .target(
@@ -29,6 +29,10 @@ let package = Package(
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
             ]
+        ),
+        .testTarget(
+            name: "CoreTests",
+            dependencies: ["Core"]
         )
     ]
 )
